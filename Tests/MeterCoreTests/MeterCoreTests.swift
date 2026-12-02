@@ -206,14 +206,20 @@ final class WarningAndPaceTests: XCTestCase {
     func testWarnsOncePerWindowBetweenNinetyAndFull() {
         let reset = Date(timeIntervalSince1970: 1_800_000_000)
         var snapshot = Snapshot()
-        snapshot.accounts = [Account(id: "a", label: "Work", usage: Usage(session: Window(percent: 91, resetsAt: reset), weekly: Window(percent: 100, resetsAt: reset)))]
+        let read = reset.addingTimeInterval(-3600)
+        snapshot.accounts = [Account(id: "a", label: "Work", usage: Usage(session: Window(percent: 91, resetsAt: reset), weekly: Window(percent: 100, resetsAt: reset)), usageAt: read)]
         snapshot.activeID = "a"
-        let due = LimitWarning.due(for: snapshot)
+        let due = LimitWarning.due(for: snapshot, now: read)
         XCTAssertEqual(due.map(\.window), ["session"], "a full window speaks for itself")
         XCTAssertEqual(due.first?.percent, 91)
-        XCTAssertEqual(due.first?.key, LimitWarning.due(for: snapshot).first?.key, "stable, so it is raised once")
+        XCTAssertEqual(due.first?.key, LimitWarning.due(for: snapshot, now: read.addingTimeInterval(60)).first?.key, "stable, so it is raised once")
+        // Old figures say nothing about now: not after a quiet spell, and not after the reset.
+        XCTAssertTrue(LimitWarning.due(for: snapshot, now: read.addingTimeInterval(11 * 60)).isEmpty)
+        snapshot.accounts[0].usageAt = reset.addingTimeInterval(10)
+        XCTAssertTrue(LimitWarning.due(for: snapshot, now: reset.addingTimeInterval(20)).isEmpty)
+        snapshot.accounts[0].usageAt = read
         snapshot.accounts[0].usage?.session?.percent = 89
-        XCTAssertTrue(LimitWarning.due(for: snapshot).isEmpty)
+        XCTAssertTrue(LimitWarning.due(for: snapshot, now: read).isEmpty)
     }
 
     func testPaceForecastsWhenAWindowFillsBeforeItResets() {

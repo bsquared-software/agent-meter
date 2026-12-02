@@ -32,7 +32,7 @@ weekly=$(limit seven_day used_percentage) weekly_reset=$(limit seven_day resets_
 # the first reply in a session. With none, the last reading is left as it is.
 if [ -n "$session$weekly" ]; then
   # Which account these figures belong to: the account details Claude Code
-  # keeps in its own config. Names and ids only; the login is not in this file.
+  # keeps in its own config. Only that one block is read: names and ids.
   block=$(/usr/bin/plutil -extract oauthAccount json -o - "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
   detail() { printf '%s' "$block" | grep -o "\"$1\" *: *\"[^\"]*\"" | head -1 | sed 's/^[^:]*: *"//;s/"$//'; }
   if mkdir -p "$folder" 2>/dev/null; then

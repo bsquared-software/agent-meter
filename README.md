@@ -34,12 +34,13 @@ that file, and that is all it reads.
 
 - No keychain access, no tokens, no session cookies.
 - No network requests at all. Nothing leaves your Mac.
-- The account name comes from the account details Claude Code keeps in `~/.claude.json`
-  (email, organisation and plan). Your login is not in that file.
+- The account name comes from one block of Claude Code's own config, `~/.claude.json`: the
+  email, organisation, plan and account ids. The script reads that block and nothing else.
 
 ## Install
 
 Requires macOS 14 or later and the Xcode command line tools (`xcode-select --install`).
+Xcode itself is not needed to build, only to run the tests.
 
 ```sh
 git clone https://github.com/bsquared-software/agent-meter.git
