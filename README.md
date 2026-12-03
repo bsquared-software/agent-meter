@@ -25,6 +25,8 @@ know how close they are to a limit without typing `/usage`.
 - **A pace forecast** on hover: "At this rate, 7d full by about Thu 15:00".
 - **A matching statusline** for the terminal, with context usage and a nudge to `/compact`.
 
+<p align="center"><img src="docs/images/dropdown.png" width="440" alt="The Agent Meter dropdown: three accounts, Work, Personal and Studio, each with its five-hour and weekly figures and when both reset. Personal's weekly figure is amber at 92% and Studio's five-hour figure is red at 100%"></p>
+
 ## It never reads your login
 
 Claude Code passes its rate limit figures to whatever
